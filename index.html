@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pendukung Keputusan - Metode MFEP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Landing Page Section -->
+    <main id="landing-page">
+        <div class="landing-hero">
+            <div class="hero-content">
+                <div style="margin-bottom: 1rem;">
+                    <span style="background: var(--primary-light); color: var(--primary-dark); padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.5px;">
+                        <i class="fas fa-code"></i>  Zeltia Gustadri
+                    </span>
+                </div>
+                <h1>Sistem Pendukung Keputusan</h1>
+                <p class="hero-subtitle">Optimalkan Pengambilan Keputusan Anda dengan Metode MFEP</p>
+                <div class="feature-cards">
+                    <div class="feature-card" onclick="showApp()">
+                        <div class="card-icon"><i class="fas fa-calculator"></i></div>
+                        <h3>Mulai Perhitungan</h3>
+                        <p>Gunakan metode Multifactor Evaluation Process (MFEP) untuk menyeleksi kandidat terbaik.</p>
+                        <button class="btn-card">Masuk Sistem <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="feature-card" onclick="showJournal()">
+                        <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                        <h3>Referensi Jurnal</h3>
+                        <p>Pelajari metodologi dan landasan teori di balik sistem ini melalui dokumen jurnal.</p>
+                        <button class="btn-card">Buka Referensi <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MFEP Application Section (Hidden by Default) -->
+    <section id="mfep-app" style="display: none;">
+        <div class="app-nav">
+            <button class="btn-back-home" onclick="showLanding()"><i class="fas fa-home"></i> Kembali ke Beranda</button>
+        </div>
+        <div class="container">
+            <header>
+                <h1>Sistem Pendukung Keputusan (SPK)</h1>
+                <h2>Metode Multifactor Evaluation Process (MFEP)</h2>
+                <p class="subtitle">Seleksi Penerimaan Siswa Baru</p>
+            </header>
+    
+            <div class="progress-bar">
+                <div class="step active" id="step1">
+                    <div class="step-icon"><i class="fas fa-list-check"></i></div>
+                    <label>Kriteria</label>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-icon"><i class="fas fa-users"></i></div>
+                    <label>Alternatif</label>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-icon"><i class="fas fa-pen-to-square"></i></div>
+                    <label>Nilai</label>
+                </div>
+                <div class="step" id="step4">
+                    <div class="step-icon"><i class="fas fa-chart-pie"></i></div>
+                    <label>Hasil</label>
+                </div>
+            </div>
+    
+            <!-- Step 1: Input Kriteria dan Bobot -->
+            <div class="step-content active" id="content-step1">
+                <h3>Step 1: Input Kriteria dan Bobot</h3>
+                <div class="info-box">
+                    <p><strong>Kriteria:</strong> Faktor-faktor yang digunakan dalam penilaian (contoh: Nilai Raport, Nilai Ujian, Prestasi, dll)</p>
+                    <p><strong>Bobot:</strong> Tingkat kepentingan setiap kriteria (total bobot harus = 100%)</p>
+                </div>
+                
+                <div id="kriteria-container">
+                    <div class="kriteria-item">
+                        <input type="text" class="kriteria-nama" placeholder="Nama Kriteria (contoh: Nilai Raport)" value="Nilai Raport">
+                        <input type="number" class="kriteria-bobot" placeholder="Bobot (%)" min="0" max="100" step="0.01" value="30">
+                        <button type="button" class="btn-remove" onclick="removeKriteria(this)">Hapus</button>
+                    </div>
+                    <div class="kriteria-item">
+                        <input type="text" class="kriteria-nama" placeholder="Nama Kriteria" value="Nilai Ujian">
+                        <input type="number" class="kriteria-bobot" placeholder="Bobot (%)" min="0" max="100" step="0.01" value="40">
+                        <button type="button" class="btn-remove" onclick="removeKriteria(this)">Hapus</button>
+                    </div>
+                    <div class="kriteria-item">
+                        <input type="text" class="kriteria-nama" placeholder="Nama Kriteria" value="Prestasi">
+                        <input type="number" class="kriteria-bobot" placeholder="Bobot (%)" min="0" max="100" step="0.01" value="30">
+                        <button type="button" class="btn-remove" onclick="removeKriteria(this)">Hapus</button>
+                    </div>
+                </div>
+    
+                <div class="total-bobot">
+                    <strong>Total Bobot: <span id="total-bobot">100</span>%</strong>
+                </div>
+    
+                <div class="passing-grade-container" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <label for="passing-grade"><strong>Nilai Ambang Batas (Passing Grade):</strong></label>
+                    <input type="number" id="passing-grade" value="75" min="0" max="100" style="width: 80px; padding: 5px; margin-left: 10px;">
+                    <span style="font-size: 0.9em; color: #666;">(Nilai minimal untuk status "Layak")</span>
+                </div>
+    
+                <button type="button" class="btn btn-secondary" onclick="addKriteria()"><i class="fas fa-plus"></i> Tambah Kriteria</button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(2)">Lanjut <i class="fas fa-arrow-right"></i></button>
+            </div>
+    
+            <!-- Step 2: Input Alternatif -->
+            <div class="step-content" id="content-step2">
+                <h3>Step 2: Input Alternatif (Calon Siswa)</h3>
+                <div class="info-box">
+                    <p>Masukkan nama-nama alternatif yang akan dinilai (contoh: Nama Calon Siswa)</p>
+                </div>
+                
+                <div id="alternatif-container">
+                    <div class="alternatif-item">
+                        <input type="text" class="alternatif-nama" placeholder="Nama Alternatif (contoh: Ahmad Yani)" value="Ahmad Yani">
+                        <button type="button" class="btn-remove" onclick="removeAlternatif(this)">Hapus</button>
+                    </div>
+                    <div class="alternatif-item">
+                        <input type="text" class="alternatif-nama" placeholder="Nama Alternatif" value="Budi Santoso">
+                        <button type="button" class="btn-remove" onclick="removeAlternatif(this)">Hapus</button>
+                    </div>
+                    <div class="alternatif-item">
+                        <input type="text" class="alternatif-nama" placeholder="Nama Alternatif" value="Citra Dewi">
+                        <button type="button" class="btn-remove" onclick="removeAlternatif(this)">Hapus</button>
+                    </div>
+                </div>
+    
+                <button type="button" class="btn btn-secondary" onclick="addAlternatif()"><i class="fas fa-plus"></i> Tambah Alternatif</button>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(3)">Lanjut <i class="fas fa-arrow-right"></i></button>
+            </div>
+    
+            <!-- Step 3: Input Nilai -->
+            <div class="step-content" id="content-step3">
+                <h3>Step 3: Input Nilai Alternatif untuk Setiap Kriteria</h3>
+                <div class="info-box">
+                    <p>Masukkan nilai untuk setiap alternatif pada setiap kriteria (skala 0-100)</p>
+                </div>
+                
+                <div id="nilai-container"></div>
+    
+                <button type="button" class="btn btn-secondary" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <button type="button" class="btn btn-primary" onclick="hitungMFEP()"><i class="fas fa-calculator"></i> Hitung & Lihat Hasil</button>
+            </div>
+    
+            <!-- Step 4: Hasil Perhitungan -->
+            <div class="step-content" id="content-step4">
+                <h3>Step 4: Hasil Perhitungan MFEP</h3>
+                
+                <div id="hasil-container"></div>
+    
+                <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Kembali</button>
+                <button type="button" class="btn btn-primary" onclick="resetAll()">Reset & Mulai Lagi</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journal/Reference Section (Hidden by Default) -->
+    <section id="journal-viewer" style="display: none;">
+        <div class="app-nav">
+            <button class="btn-back-home" onclick="showLanding()"><i class="fas fa-home"></i> Kembali ke Beranda</button>
+        </div>
+        <div class="container journal-container">
+            <header>
+                <h1>Referensi Metode & Jurnal</h1>
+                <p class="subtitle">Unggah dan baca dokumen referensi metode MFEP</p>
+            </header>
+            
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="pdf-upload" accept="application/pdf" hidden>
+                <div class="upload-placeholder" onclick="document.getElementById('pdf-upload').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Klik untuk Unggah PDF Jurnal</h3>
+                    <p>Mendukung format PDF. Maksimal ukuran file disesuaikan dengan browser.</p>
+                </div>
+            </div>
+
+            <div id="pdf-preview-container" style="display: none;">
+                <div class="pdf-toolbar">
+                    <span id="pdf-filename">nama-file.pdf</span>
+                    <button class="btn btn-danger btn-sm" onclick="removePDF()"><i class="fas fa-trash"></i> Tutup</button>
+                </div>
+                <iframe id="pdf-frame" src="" width="100%" height="500px"></iframe>
+                
+                <div class="journal-actions" style="margin-top: 2rem; text-align: center;">
+                    <button class="btn btn-primary" onclick="processJournal()" style="padding: 1rem 2rem; font-size: 1.1rem;">
+                        <i class="fas fa-magic"></i> Analisis & Buat Sistem
+                    </button>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">Sistem akan mengekstrak kriteria dan bobot secara otomatis dari jurnal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); z-index: 9999; justify-content: center; align-items: center; flex-direction: column;">
+        <div class="loader"></div>
+        <h3 id="loading-text" style="margin-top: 1.5rem; color: var(--primary-color);">Menganalisis dokumen...</h3>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
+
